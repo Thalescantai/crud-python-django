@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Livro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f7f7f7;
+        }
+        .caixa {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        button, .cancelar {
+            display: inline-block;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+        }
+        button {
+            background: #dc3545;
+        }
+        .cancelar {
+            background: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="caixa">
+        <h1>Excluir Livro</h1>
+
+        <p>Tem certeza que deseja excluir <strong>{{ livro.nome }}</strong>?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Excluir</button>
+            <a href="{% url 'lista_livros' %}" class="cancelar">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário do Livro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f7f7f7;
+        }
+        .caixa {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button, .voltar {
+            display: inline-block;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+        }
+        button {
+            background: #198754;
+        }
+        .voltar {
+            background: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="caixa">
+        <h1>Cadastro de Livro</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Salvar</button>
+            <a href="{% url 'lista_livros' %}" class="voltar">Voltar</a>
+        </form>
+    </div>
+</body>
+</html>
